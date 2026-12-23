@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "0f0b1641ce6ddd874559d053f4c7ba167fc37cbded3e3815fe5d6eb6950fb3f0",
-      "source": {
-        "revision": "3fc00649d04c123f294bdcddbd18707ec08a19ab",
-        "path": "README.md",
-        "sha256": "8686de6d98352cb14648d9304e2c0caabbe96382ebfcf4e111feaa66bfdef43e",
-        "authors": [
-          "Mao-Sheng Li",
-          "Yan-Ling Wang"
-        ],
-        "locator": "§5 pp. 8–9, Conjecture 1(a), clause on p. 9",
-        "prior_credit": "Li and Wang Theorem 4(a) proves the lower bound. Cao, Li and Zuo proved exact cases in the two-party and multipartite regimes stated in their Theorems 1–5."
-      },
       "reading": {
         "en": {
           "statement": "For all $N\\ge2$ and $d_i\\ge2$, the least locally stable orthogonal pure-state set size is $\\max_i(d_i+1)$.",
@@ -36,7 +23,44 @@
           "title": "局部稳定纯态集的最小大小",
           "value": "同时表达对所有维数组合的可达到性及全称下界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Includes N=2 and heterogeneous dimension lists with qubits.",
+        "correspondence": {
+          "conclusion": "For all allowed dimensions the minimum locally stable set size is one more than the largest local dimension and is attained.",
+          "correspondence": "IsLeast asserts attainment at the stated value and comparison with all realizable sizes.",
+          "definitions": "Finite computational tensor coordinates. See the exact source file for the block or Pauli definitions.",
+          "hypotheses": "At least two parties and local complex dimensions at least two. A locally stable set permits only scalar orthogonality-preserving effects for single-party measurements.",
+          "reviewer": "site-review-TXChfQh1tHB3nE7Uv1aYzqsbf6FPPOcA5tbIRZKy6PY",
+          "scope": "Only the exact §5 locator and its original dimension and cardinality conditions.",
+          "source_statement": "For all allowed dimensions the minimum locally stable set size is one more than the largest local dimension and is attained."
+        },
+        "dependencies": "Strict target, analytic proof; prior published lower bound and partial upper cases in audit.",
+        "domains": "Finite-dimensional complex Hilbert spaces or exact integers for the three-qubit table.",
+        "evidence": {
+          "audit_sha256": "c8de4ea346813911221df14a817912c832644d38f7818c8252f7a7d9c47f4f68",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9e31570bbec94b58a3f32ac93f90c85a03e146b0f55cf2e0ba23f736a1446295"
+        },
+        "nonvacuity": "The proposition specifies the actual states, matrices, or attaining-set cardinality described in the source.",
+        "preparer": "site-publication-3fc00649d04c123f294bdcddbd18707ec08a19ab",
+        "reviewer": "site-review-TXChfQh1tHB3nE7Uv1aYzqsbf6FPPOcA5tbIRZKy6PY",
+        "source_sha256": "8686de6d98352cb14648d9304e2c0caabbe96382ebfcf4e111feaa66bfdef43e",
+        "target_digest": "0f0b1641ce6ddd874559d053f4c7ba167fc37cbded3e3815fe5d6eb6950fb3f0"
+      },
+      "source": {
+        "authors": [
+          "Mao-Sheng Li",
+          "Yan-Ling Wang"
+        ],
+        "locator": "§5 pp. 8–9, Conjecture 1(a), clause on p. 9",
+        "path": "README.md",
+        "prior_credit": "Li and Wang Theorem 4(a) proves the lower bound. Cao, Li and Zuo proved exact cases in the two-party and multipartite regimes stated in their Theorems 1–5.",
+        "revision": "3fc00649d04c123f294bdcddbd18707ec08a19ab",
+        "sha256": "8686de6d98352cb14648d9304e2c0caabbe96382ebfcf4e111feaa66bfdef43e"
+      },
+      "state": "ready",
+      "target_digest": "0f0b1641ce6ddd874559d053f4c7ba167fc37cbded3e3815fe5d6eb6950fb3f0"
     }
   }
 }
