@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$|S|=\\max_i\\{d_i+1\\}$",
+      "id": "s5-10",
+      "lean_fragment": "wishpool_target_prop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3fc00649d04c123f294bdcddbd18707ec08a19ab",
+  "reading": {
+    "en": {
+      "contribution": "Capture attainment and the universal lower bound for all local dimension profiles.",
+      "credit": "Li and Wang Theorem 4(a) proves the lower bound. Cao, Li and Zuo proved exact cases in the two-party and multipartite regimes stated in their Theorems 1–5.",
+      "motivation": "Determine the exact minimum cardinality of a locally stable pure state set for every allowed local dimension profile.",
+      "statement": "For all $N\\ge2$ and $d_i\\ge2$, the least locally stable orthogonal pure-state set size is $\\max_i(d_i+1)$.",
+      "title": "Minimum locally stable pure-state sets"
+    },
+    "zh": {
+      "contribution": "同时表达对所有维数组合的可达到性及全称下界。",
+      "credit": "原文定理 4(a) 证明下界；Cao、Li 与 Zuo 的定理 1–5 证明若干维数组合的精确最优值。",
+      "motivation": "对每种允许的局部维数组合确定局部稳定纯态集合的精确最小大小。",
+      "statement": "对任意 $N\\ge2$ 和 $d_i\\ge2$，局部稳定正交纯态集的最小大小为 $\\max_i(d_i+1)$。",
+      "title": "局部稳定纯态集的最小大小"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-203826-7AE8-LiWangMinimumLocallyStableSets",
+  "review_scope": {
+    "boundary_cases": "Includes N=2 and heterogeneous dimension lists with qubits.",
+    "correspondence": {
+      "conclusion": "For all allowed dimensions the minimum locally stable set size is one more than the largest local dimension and is attained.",
+      "correspondence": "IsLeast asserts attainment at the stated value and comparison with all realizable sizes.",
+      "definitions": "Finite computational tensor coordinates. See the exact source file for the block or Pauli definitions.",
+      "hypotheses": "At least two parties and local complex dimensions at least two. A locally stable set permits only scalar orthogonality-preserving effects for single-party measurements.",
+      "reviewer": "site-review-TXChfQh1tHB3nE7Uv1aYzqsbf6FPPOcA5tbIRZKy6PY",
+      "scope": "Only the exact §5 locator and its original dimension and cardinality conditions.",
+      "source_statement": "For all allowed dimensions the minimum locally stable set size is one more than the largest local dimension and is attained."
+    },
+    "dependencies": "Strict target, analytic proof; prior published lower bound and partial upper cases in audit.",
+    "domains": "Finite-dimensional complex Hilbert spaces or exact integers for the three-qubit table.",
+    "nonvacuity": "The proposition specifies the actual states, matrices, or attaining-set cardinality described in the source.",
+    "preparer": "site-publication-3fc00649d04c123f294bdcddbd18707ec08a19ab",
+    "reviewer": "site-review-TXChfQh1tHB3nE7Uv1aYzqsbf6FPPOcA5tbIRZKy6PY",
+    "source_sha256": "8686de6d98352cb14648d9304e2c0caabbe96382ebfcf4e111feaa66bfdef43e",
+    "target_digest": "0f0b1641ce6ddd874559d053f4c7ba167fc37cbded3e3815fe5d6eb6950fb3f0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mao-Sheng Li",
+      "Yan-Ling Wang"
+    ],
+    "locator": "§5 pp. 8–9, Conjecture 1(a), clause on p. 9",
+    "path": "README.md",
+    "prior_credit": "Li and Wang Theorem 4(a) proves the lower bound. Cao, Li and Zuo proved exact cases in the two-party and multipartite regimes stated in their Theorems 1–5.",
+    "revision": "3fc00649d04c123f294bdcddbd18707ec08a19ab",
+    "sha256": "8686de6d98352cb14648d9304e2c0caabbe96382ebfcf4e111feaa66bfdef43e"
+  },
+  "source_digest": "8686de6d98352cb14648d9304e2c0caabbe96382ebfcf4e111feaa66bfdef43e",
+  "sources": {
+    "README.md": {
+      "sha256": "8686de6d98352cb14648d9304e2c0caabbe96382ebfcf4e111feaa66bfdef43e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev LiWangLabel {n : ℕ} (d : Fin n → ℕ) := (i : Fin n) → Fin (d i)\n\ndef LiWangJoin {n : ℕ} {d : Fin n → ℕ} (J : Finset (Fin n))\n    (u : (i : {i : Fin n // i ∈ J}) → Fin (d i))\n    (w : (i : {i : Fin n // i ∉ J}) → Fin (d i)) : LiWangLabel d :=\n  fun i => if h : i ∈ J then u ⟨i, h⟩ else w ⟨i, h⟩\n\nnoncomputable def LiWangOverlap {n : ℕ} {d : Fin n → ℕ} (J : Finset (Fin n))\n    (E : Matrix ((i : {i : Fin n // i ∈ J}) → Fin (d i))\n      ((i : {i : Fin n // i ∈ J}) → Fin (d i)) ℂ) (x y : LiWangLabel d → ℂ) : ℂ := by\n  classical\n  exact ∑ w : (i : {i : Fin n // i ∉ J}) → Fin (d i),\n    ∑ u : (i : {i : Fin n // i ∈ J}) → Fin (d i),\n    ∑ v : (i : {i : Fin n // i ∈ J}) → Fin (d i),\n      star (x (LiWangJoin J u w)) * E u v * y (LiWangJoin J v w)\n\ndef LiWangStable {n k : ℕ} {d : Fin n → ℕ} (J : Finset (Fin n))\n    (ψ : Fin k → LiWangLabel d → ℂ) : Prop := by\n  classical\n  exact ∀ E : Matrix ((i : {i : Fin n // i ∈ J}) → Fin (d i))\n      ((i : {i : Fin n // i ∈ J}) → Fin (d i)) ℂ,\n    (∀ a b, a ≠ b → LiWangOverlap J E (ψ a) (ψ b) = 0) →\n    ∃ c : ℂ, ∀ u v, E u v = if u = v then c else 0\n\ndef LiWangOrthonormal {n k : ℕ} {d : Fin n → ℕ}\n    (ψ : Fin k → LiWangLabel d → ℂ) : Prop := by\n  classical\n  exact ∀ a b, (∑ x : LiWangLabel d, star (ψ a x) * ψ b x) = if a = b then 1 else 0\n\n/-- Li–Wang Conjecture 1(a), with the source minimum expressed by IsLeast. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (_ : 2 ≤ n) (d : Fin n → ℕ) (_ : ∀ i, 2 ≤ d i),\n    IsLeast {k : ℕ | ∃ ψ : Fin k → LiWangLabel d → ℂ,\n      LiWangOrthonormal ψ ∧ ∀ i : Fin n, LiWangStable {i} ψ}\n      (1 + Finset.univ.sup d)\n",
+    "state": "preparing",
+    "target_digest": "0f0b1641ce6ddd874559d053f4c7ba167fc37cbded3e3815fe5d6eb6950fb3f0"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n equal to two with both dimensions two the claimed minimum is three. Neither zero local dimension nor a single-party system is included, and no uniform-dimension restriction is present.",
+      "clause": "s5-10",
+      "conclusion": "The conclusion IsLeast has both universal lower-bound and existence components at one plus the maximum local dimension. Finset.sup over all nonempty party indices computes precisely that maximum.",
+      "definitions": "A coordinate is a dependent function choosing one of d_i basis indices per party. Local stability uses the scalar-kernel condition for a singleton J, and orthonormality is the full pairwise complex Gram relation.",
+      "dependencies": "Theorem 4(a) supplies the source general lower bound. Theorem 2 and the single-party equivalence of Theorem 3(a) justify replacing positive measurement effects by all complex matrices with ordered overlaps.",
+      "hypotheses": "Each source local Hilbert space is a finite complex space of dimension at least two. Replacing nonzero orthogonal vectors with normalized ones preserves all off-diagonal zero constraints.",
+      "nonvacuity": "The attained size requires actual orthonormal vectors with singleton scalar-kernel tests. Empty families and one-vector families fail whenever a local dimension is at least two because all matrices satisfy their empty constraints.",
+      "quantifiers": "For every party count n at least two and every function d from Fin n to natural numbers with each value at least two, the target takes the least integer among all attainable family sizes.",
+      "scope_and_credit": "Conjecture authors Li and Wang and their original lower bound are credited. Cao, Li and Zuo v1 Theorems 1 to 5 cover equal dimensions and profiles with local dimensions at least three, as partial exact cases.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9e31570bbec94b58a3f32ac93f90c85a03e146b0f55cf2e0ba23f736a1446295",
+  "repository": "lean4human/L4H-20261223-203826-7AE8-LiWangMinimumLocallyStableSets",
+  "reviewer_operation": "site-review-TXChfQh1tHB3nE7Uv1aYzqsbf6FPPOcA5tbIRZKy6PY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact Conjecture 1(a) states both attainment and minimum cardinality. IsLeast requires the proposed size belong to the set of attainable locally stable family sizes and bound every such size below. Every finite local dimension profile is included.",
+  "source_digest": "8686de6d98352cb14648d9304e2c0caabbe96382ebfcf4e111feaa66bfdef43e",
+  "target_id": "proposition"
+}
